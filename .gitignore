@@ -1,0 +1,22 @@
+# Local credentials, deployment metadata and generated files
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+node_modules/
+app/static/
+app/app.yaml
+.deploy/
+deployment*.json
+.databricks/
+.remember/
+.ruflo/
+.claude-flow/
+.swarm/
+.DS_Store
+*.log
+.coverage
+.pytest_cache/

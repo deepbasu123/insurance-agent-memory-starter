@@ -1,0 +1,501 @@
+/*
+ * The customer's site: header, hero, tiles and footer, per skin. Every colour, font, radius and size comes from
+ * the --ui-* tokens set on <html data-site>. The few things that differ in shape (the UK utility tab, the AU
+ * logo swaps) are plain rules keyed to the skin class, not conditionals in components.
+ */
+
+.container {
+  max-width: var(--ui-container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---- UK header: white, logo left, primary nav, lavender utility tab top right ---- */
+
+.ukHeader {
+  position: relative;
+  background: var(--ui-header-bg);
+  color: var(--ui-header-ink);
+  font-family: var(--ui-font);
+  padding: 0 32px;
+}
+
+.ukUtility {
+  position: absolute;
+  top: 0;
+  right: 32px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 8px 22px 10px;
+  border-radius: 0 0 16px 16px;
+  background: var(--uk-utility);
+}
+
+.utilityLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ui-ink);
+  font: 400 16px / 24px var(--ui-font);
+  cursor: default;
+}
+
+.utilityLink[aria-disabled='true'] {
+  color: var(--ui-ink);
+  background: transparent;
+}
+
+.ukRow {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  height: 104px;
+  padding-top: 24px;
+}
+
+.ukLogo {
+  display: block;
+  width: 204px;
+  height: 56px;
+  flex: none;
+}
+
+.ukNav {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 30px;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.ukNavLink {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ui-ink);
+  font: 400 17px / 24px var(--ui-font);
+  white-space: nowrap;
+  cursor: default;
+}
+
+.ukNavLink[aria-disabled='true'] {
+  background: transparent;
+  color: var(--ui-ink);
+}
+
+.ukInside {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ui-ink);
+  font: 400 17px / 24px var(--ui-font);
+  white-space: nowrap;
+  cursor: default;
+}
+
+.ukMenuButton {
+  display: none;
+  margin-left: auto;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid var(--ui-primary-border);
+  border-radius: var(--ui-radius-control);
+  background: transparent;
+  color: var(--ui-link);
+  font: 700 15px / 20px var(--ui-font);
+}
+
+/* ---- AU header: the product-page navy bar, logo centred ---- */
+
+.auHeader {
+  background: var(--ui-header-bg);
+  color: var(--ui-header-ink);
+  font-family: var(--ui-font);
+  height: 72px;
+  padding: 0 40px;
+}
+
+.auRow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 100%;
+}
+
+.auMenu {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--white);
+  font: 500 16px / 24px var(--ui-font);
+  cursor: default;
+}
+
+.auMenu[aria-disabled='true'] {
+  background: transparent;
+  color: var(--white);
+}
+
+.auLogoFull {
+  display: block;
+  width: 227px;
+  height: 40px;
+  justify-self: center;
+}
+
+.auLogoStacked,
+.auLogoMark {
+  display: none;
+}
+
+.auAccount {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--white);
+  font: 600 16px / 24px var(--ui-font);
+  cursor: default;
+}
+
+.auName {
+  white-space: nowrap;
+}
+
+.auAccount[aria-disabled='true'] {
+  background: transparent;
+  color: var(--white);
+}
+
+/* ---- Heroes ---- */
+
+.ukHero {
+  padding: 34px 0 14px;
+  background: var(--ui-hero-bg);
+  color: var(--ui-hero-ink);
+}
+
+.ukTitle {
+  margin: 0 0 14px;
+  font: 800 clamp(40px, 3.3vw, 50px) / 0.9 var(--ui-display);
+  text-transform: uppercase;
+  color: var(--ui-ink);
+  text-wrap: balance;
+}
+
+.ukLead {
+  max-width: 100ch;
+  font: 400 var(--ui-body-size) / var(--ui-body-line) var(--ui-font);
+  color: var(--ui-ink);
+}
+
+.auHero {
+  padding: 30px 0 34px;
+  background: var(--ui-hero-bg);
+  color: var(--ui-hero-ink);
+}
+
+.auTitle {
+  margin: 0 0 12px;
+  font: 400 clamp(32px, 3vw, 44px) / 1.18 var(--ui-font);
+  color: var(--white);
+  text-wrap: balance;
+}
+
+.auTitle strong {
+  font-weight: 700;
+}
+
+.auLead {
+  max-width: 62ch;
+  font: 400 18px / 26px var(--ui-font);
+  color: var(--white);
+}
+
+/* ---- Quick-start tiles ---- */
+
+.quickStart {
+  padding: 22px 0 30px;
+}
+
+.tiles {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tilesUk {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.tilesAu {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.tile,
+.tileOff {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 16px;
+  font-family: var(--ui-font);
+  text-align: left;
+}
+
+/* Labels wrap inside their tile. Text that overflows does not change a box, but it still widens the page. */
+.tile > span:last-child,
+.tileOff > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tilesUk .tile,
+.tilesUk .tileOff {
+  flex-direction: column;
+  justify-content: center;
+  min-height: 112px;
+  border-radius: var(--ui-radius-tile);
+  font: 800 22px / 1 var(--ui-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.tilesUk .tile {
+  background: var(--ui-tile-bg);
+  color: var(--ui-tile-ink);
+  border: 0;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-out), transform var(--motion-fast) var(--ease-out);
+}
+
+.tilesUk .tile:hover {
+  background: var(--uk-blue-hover);
+}
+
+.tilesUk .tile:active {
+  transform: scale(0.98);
+}
+
+.tilesUk .tileOff {
+  background: var(--uk-utility);
+  color: var(--uk-subtle);
+  border: 0;
+  cursor: default;
+}
+
+.tilesAu .tile,
+.tilesAu .tileOff {
+  border-radius: var(--ui-radius-tile);
+  border: 1px solid var(--ui-border);
+  font: 700 15px / 20px var(--ui-font);
+}
+
+.tilesAu .tile {
+  background: var(--white);
+  color: var(--ui-ink);
+  cursor: pointer;
+  transition: border-color var(--motion-fast) var(--ease-out), box-shadow var(--motion-fast) var(--ease-out);
+}
+
+.tilesAu .tile:hover {
+  border-color: var(--au-blue);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
+}
+
+.tilesAu .tile svg {
+  flex: none;
+  color: var(--au-blue);
+}
+
+.tilesAu .tileOff {
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ui-ink-subtle);
+  cursor: default;
+}
+
+.tilesAu .tileOff svg {
+  flex: none;
+  color: var(--ui-ink-subtle);
+}
+
+/* ---- Footers ---- */
+
+.ukFooter {
+  padding: 40px 0 36px;
+  background: var(--ui-footer-bg);
+  color: var(--ui-footer-ink);
+  font: 400 var(--ui-body-size) / var(--ui-body-line) var(--ui-font);
+}
+
+.auFooter {
+  padding: 36px 0 44px;
+  background: var(--ui-footer-bg);
+  color: var(--ui-footer-ink);
+  font: 400 15px / 22px var(--ui-font);
+}
+
+.footerLine {
+  margin: 0 0 10px;
+}
+
+.poweredBy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.poweredBy img {
+  display: block;
+  height: 24px;
+  width: auto;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 1100px) {
+  .tilesAu {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .ukHeader {
+    padding: 0 20px;
+  }
+
+  .ukUtility {
+    right: 20px;
+    gap: 16px;
+    padding: 6px 14px 8px;
+  }
+
+  .ukRow {
+    height: 64px;
+    gap: 12px;
+    padding-top: 10px;
+  }
+
+  .ukLogo {
+    width: 146px;
+    height: 40px;
+  }
+
+  .ukMenuButton {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .ukNav {
+    display: none;
+  }
+
+  .ukNavOpen {
+    display: grid;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    z-index: 10;
+    gap: 0;
+    padding: 8px 20px 16px;
+    background: var(--ui-header-bg);
+    box-shadow: 0 10px 16px rgba(23, 27, 39, 0.1);
+  }
+
+  .ukNavOpen .ukNavLink,
+  .ukNavOpen .ukInside {
+    margin: 0;
+    padding: 10px 0;
+  }
+
+  .ukInside {
+    display: none;
+  }
+
+  .ukNavOpen .ukInside {
+    display: block;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .tilesUk {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .auHeader {
+    height: 64px;
+    padding: 0 16px;
+  }
+
+  .auLogoFull {
+    display: none;
+  }
+
+  .auLogoStacked {
+    display: block;
+    width: 149px;
+    height: 40px;
+    justify-self: center;
+  }
+
+  .auLogoMark {
+    display: none;
+  }
+
+  /* On phones the account shows its icon. The name stays for screen readers only. */
+  .auName {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .auAccount {
+    position: relative;
+    width: 20px;
+  }
+
+  .tilesAu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .auTitle {
+    font-size: 30px;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 375px) {
+  .auLogoStacked {
+    display: none;
+  }
+
+  .auLogoMark {
+    display: block;
+    width: 40px;
+    height: 40px;
+    justify-self: center;
+  }
+}

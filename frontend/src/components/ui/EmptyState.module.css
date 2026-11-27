@@ -1,0 +1,22 @@
+.empty {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  padding: 16px 0;
+}
+
+.title {
+  font: 700 15px / 22px var(--ui-font);
+  color: var(--ui-ink);
+}
+
+.body {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ui-ink-muted);
+  max-width: 52ch;
+}
+
+.action {
+  margin-top: 6px;
+}

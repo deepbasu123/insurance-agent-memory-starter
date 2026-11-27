@@ -1,0 +1,546 @@
+/*
+ * The Databricks activity panels: "Behind the scenes" blocks in the chat and the pipeline block.
+ * Oat panel, navy text, DM Mono for technical labels. Colours come from the .dbx-light tokens.
+ */
+
+.block {
+  display: grid;
+  gap: 0;
+  width: 100%;
+  max-width: 800px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-card);
+  background: var(--ui-bg);
+  color: var(--ui-ink);
+  font-family: var(--font-dbx);
+  box-shadow: var(--ui-shadow);
+  overflow: hidden;
+  animation: enter var(--motion-base) var(--ease-out);
+}
+
+.blockHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ui-ink);
+  text-align: left;
+  font: inherit;
+}
+
+.blockHead:hover {
+  background: var(--ui-surface-2);
+}
+
+.mark {
+  flex: none;
+  display: block;
+}
+
+.blockTitle {
+  font: 700 14px / 20px var(--font-dbx);
+}
+
+.blockSummary {
+  margin-left: auto;
+  font: 500 12.5px / 18px var(--font-dbx-mono);
+  color: var(--ui-ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.chevron {
+  flex: none;
+  display: inline-flex;
+  color: var(--ui-ink-muted);
+  transition: transform var(--motion-fast) var(--ease-out);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.rows {
+  margin: 0;
+  padding: 2px 0 6px;
+  list-style: none;
+  border-top: 1px solid var(--ui-rule);
+}
+
+.rows > li {
+  animation: stagger var(--motion-base) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+
+.working {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 8px 14px;
+  font-size: 13.5px;
+  color: var(--ui-ink-muted);
+  border-top: 1px solid var(--ui-rule);
+}
+
+.spin {
+  flex: none;
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--ui-rule);
+  border-top-color: var(--ui-ink);
+  animation: spin 0.8s linear infinite;
+}
+
+/* ---- Row ---- */
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px;
+  align-items: stretch;
+  border-top: 1px solid var(--ui-rule);
+}
+
+.rowWithSpan {
+  grid-template-columns: minmax(0, 1fr) auto 36px;
+}
+
+/* The span action sits beside the row's link, never inside it. Smaller and outlined, so it reads as a second action. */
+.spanAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: center;
+  margin-right: 4px;
+  padding: 3px 8px;
+  border: 1px solid var(--ui-secondary-border);
+  border-radius: 6px;
+  background: var(--ui-secondary-bg);
+  color: var(--ui-ink);
+  font: 500 12px / 16px var(--font-dbx);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+a.spanAction:hover {
+  background: var(--ui-surface-2);
+}
+
+.spanAction:focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 2px;
+}
+
+.spanDisabled {
+  border-style: dashed;
+  color: var(--ui-ink-subtle);
+  cursor: not-allowed;
+}
+
+.row:first-child {
+  border-top: 0;
+}
+
+.main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 7px 6px 7px 14px;
+  color: var(--ui-ink);
+  text-decoration: none;
+  border-radius: 0;
+  position: relative;
+}
+
+a.main {
+  cursor: pointer;
+}
+
+a.main:hover {
+  background: var(--ui-surface-2);
+}
+
+a.main:hover .chip {
+  background: var(--ui-ink);
+  color: var(--ui-bg);
+}
+
+a.main:focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: -2px;
+}
+
+.glyph {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+
+.glyphOk {
+  background: var(--ui-success);
+  color: var(--dbx-navy);
+}
+
+.glyphFail {
+  background: var(--ui-danger);
+  color: var(--white);
+}
+
+.glyphMuted {
+  border: 1.5px dashed var(--ui-ink-muted);
+  color: var(--ui-ink-muted);
+  background: transparent;
+}
+
+/* One line per step: title, tool name, then the detail, which gives way first when the row is narrow. */
+.text {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.titleLine {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.title {
+  font: 600 14px / 20px var(--font-dbx);
+  color: var(--ui-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tone_muted .title {
+  font-weight: 500;
+  color: var(--ui-ink-muted);
+}
+
+.tone_error .title {
+  color: var(--ui-danger);
+}
+
+.toolName {
+  flex: none;
+  font: 500 12px / 16px var(--font-dbx-mono);
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--ui-chip-bg);
+  color: var(--ui-chip-ink);
+}
+
+.detail {
+  flex: 1 1 0;
+  min-width: 0;
+  font: 400 13px / 20px var(--font-dbx);
+  color: var(--ui-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meta {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.ms {
+  font: 500 12px / 18px var(--font-dbx-mono);
+  color: var(--ui-ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ui-chip-bg);
+  color: var(--ui-chip-ink);
+  font: 500 12px / 16px var(--font-dbx-mono);
+  white-space: nowrap;
+  transition: background-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out);
+}
+
+.chevronButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ui-ink-muted);
+  border-radius: 0;
+}
+
+.chevronButton:hover {
+  color: var(--ui-ink);
+  background: var(--ui-surface-2);
+}
+
+.chevronButton:focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: -2px;
+}
+
+.chevronSpace {
+  display: block;
+}
+
+.details {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 10px;
+  padding: 2px 14px 14px 42px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--ui-ink);
+  min-width: 0;
+}
+
+.dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 14px;
+  margin: 0;
+}
+
+.dl dt {
+  font: 500 12px / 18px var(--font-dbx-mono);
+  color: var(--ui-ink-muted);
+}
+
+.dl dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.pathList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pathList li {
+  font: 500 12px / 18px var(--font-dbx-mono);
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--ui-chip-bg);
+  color: var(--ui-chip-ink);
+  overflow-wrap: anywhere;
+}
+
+.code {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--ui-surface-2);
+  font: 400 12px / 18px var(--font-dbx-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 240px;
+  overflow: auto;
+  color: var(--ui-ink);
+}
+
+.diff {
+  display: grid;
+  gap: 2px;
+  font: 400 12px / 18px var(--font-dbx-mono);
+  max-height: 260px;
+  overflow: auto;
+}
+
+.diff del,
+.diff ins {
+  display: block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-decoration: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.diff del {
+  background: var(--ui-danger-bg);
+  color: var(--ui-ink);
+  text-decoration: line-through;
+  text-decoration-color: var(--ui-danger);
+}
+
+.diff ins {
+  background: var(--ui-success-bg);
+  color: var(--ui-ink);
+}
+
+.diff span {
+  display: block;
+  padding: 2px 8px;
+  color: var(--ui-ink-muted);
+  white-space: pre-wrap;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px 3px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--ui-rule);
+  font: 500 12.5px / 18px var(--font-dbx);
+  color: var(--ui-ink);
+  background: var(--ui-surface);
+}
+
+.checkPass {
+  border-color: var(--ui-success);
+}
+
+.checkFail {
+  border-color: var(--ui-danger);
+}
+
+.checkNa,
+.checkRunning {
+  color: var(--ui-ink-muted);
+}
+
+.checkState {
+  font: 500 11.5px / 16px var(--font-dbx-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ui-ink-muted);
+}
+
+.summaryLine {
+  padding: 0 14px 12px;
+  font: 500 12.5px / 18px var(--font-dbx-mono);
+  color: var(--ui-ink-muted);
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes stagger {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.details[hidden] {
+  display: none;
+}
+
+.dlGroup {
+  display: contents;
+}
+
+.label {
+  font: 500 12px / 18px var(--font-dbx-mono);
+  color: var(--ui-ink-muted);
+}
+
+.badges {
+  grid-column: 1 / -1;
+  padding: 0 14px 8px 42px;
+}
+
+/* Narrow screens: the detail drops under the title again, and long text wraps. */
+@media (max-width: 640px) {
+  .main {
+    align-items: flex-start;
+  }
+
+  .text {
+    display: grid;
+    gap: 2px;
+  }
+
+  .titleLine {
+    flex-wrap: wrap;
+  }
+
+  .title,
+  .detail {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .glyph {
+    margin-top: 1px;
+  }
+
+  .chevronButton {
+    align-items: flex-start;
+    padding: 9px 0 0;
+  }
+}
+
+.checkError {
+  border-style: dashed;
+  color: var(--ui-ink-muted);
+}
+
+/* Inline execution timeline. Databricks destinations remain real links. */
+.block{border-radius:16px;background:var(--ui-surface-2);box-shadow:none;animation-duration:160ms}.blockHead{padding:10px 13px;min-height:41px;gap:8px}.blockTitle{font-size:11px;font-weight:500;line-height:18px}.blockSummary{font-size:9px;line-height:16px}.mark{width:13px;height:14px;object-fit:contain}.rows{padding:4px 10px 6px}.rows>li{animation-delay:0ms;animation-duration:150ms}.row{border-top:0;grid-template-columns:minmax(0,1fr) 30px}.rowWithSpan{grid-template-columns:minmax(0,1fr) auto 30px}.main{padding:7px 3px 7px 2px;gap:9px;min-height:36px}.title{font:500 11px/18px var(--font-dbx)}.titleLine{gap:6px}.toolLabel{font:400 11px/18px var(--font-dbx-mono);color:var(--ui-link)}.detail{font-size:10px;line-height:18px}.text{gap:9px}.meta{gap:7px}.ms{font-size:9px;line-height:16px}.chip{font:400 9px/15px var(--font-dbx);background:none;padding:1px 3px;gap:4px}.chip svg{width:10px;height:10px}.spanAction{font-size:9px;line-height:16px;padding:3px 6px;border-color:transparent;background:none;margin-right:1px;min-height:30px}.spanAction svg{width:10px;height:10px}.spanDisabled{border-color:var(--ui-border)}.glyph{width:16px;height:16px}.glyphOk{background:var(--ui-surface);border:1px solid color-mix(in srgb,var(--ui-success) 40%,transparent);color:var(--ui-success)}.glyphOk svg{width:9px;height:9px;stroke-width:2}.glyphFail{background:var(--ui-danger-bg);color:var(--ui-danger);border:1px solid var(--ui-danger)}.chevronButton{min-width:30px;min-height:36px;border-radius:7px}.chevronButton svg{width:13px;height:13px}.working{font-size:11px;padding:10px 13px;min-height:36px}.details{padding:8px 12px 13px 28px;gap:10px;font-size:11px;line-height:19px}.label{font-size:10px;line-height:17px}.code{font-size:10px;line-height:18px;border:1px solid var(--ui-border);border-radius:10px;background:var(--ui-surface)}.dl{gap:6px 12px}.dl dt{font-size:10px}.pathList li{font-size:10px;line-height:17px}.diff{font-size:10px;line-height:19px;border:1px solid var(--ui-border);border-radius:9px;gap:0;background:var(--ui-surface)}.diff del,.diff ins,.diff span{padding:4px 10px;border-radius:0}.diff del{color:var(--ui-danger);text-decoration:none}.diff ins{color:var(--ui-success)}.inlinePreview{grid-column:1 / -1;min-width:0;padding:0 6px 8px 26px}.memoryPreview{border:1px solid var(--ui-border);border-radius:10px;overflow:hidden;background:var(--ui-surface)}.memoryPreview>p{font:400 9px/17px var(--font-dbx-mono);padding:5px 10px;color:var(--ui-ink-muted);overflow-wrap:anywhere}.memoryPreview .diff{border:0;border-top:1px solid var(--ui-border);border-radius:0}.badges{padding:2px 3px 8px 26px}.checks{gap:5px}.check{font-size:10px;line-height:17px;padding:3px 7px;border:0;background:transparent;gap:4px}.check svg{width:11px;height:11px}.checkPass{color:var(--ui-success)}.checkFail{color:var(--ui-danger);background:var(--ui-danger-bg)}.checkState{font-size:8px;line-height:14px;text-transform:none}.checkPass .checkState{color:var(--ui-success)}.checkFail .checkState{color:var(--ui-danger)}
+@media(max-width:700px){.text{display:grid;gap:1px}.titleLine{flex-wrap:wrap}.title{font-size:11px;white-space:normal;overflow-wrap:anywhere}.detail{white-space:normal;font-size:10px;line-height:16px}.meta{flex-direction:column;gap:1px;align-items:flex-end}.ms{font-size:8px}.chip{font-size:8px}.main{padding-top:9px;padding-bottom:9px}.blockSummary{font-size:8px}.blockHead{padding:9px}.rows{padding-left:8px;padding-right:6px}.spanAction{font-size:8px;min-height:40px;padding:3px}.spanAction svg{display:none}.chevronButton{min-height:42px;align-items:center;padding:0}.inlinePreview{padding-left:24px}.details{padding-left:24px}.blockTitle{font-size:10px}.toolLabel{font-size:10px}.blockSummary{max-width:52%}}

@@ -1,0 +1,162 @@
+/* Result cards under the assistant's answer, in the skin's own style. Colours come from --ui-* tokens. */
+
+.wrap {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  animation: enter var(--motion-base) var(--ease-out);
+}
+
+.caption {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--ui-ink-muted);
+}
+
+.none {
+  font-size: 14px;
+  color: var(--ui-ink-muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  height: 100%;
+  padding: 16px 16px 18px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-tile);
+  background: var(--ui-surface);
+  color: var(--ui-ink);
+}
+
+.provider {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+  color: var(--ui-ink-muted);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.name {
+  font: var(--ui-heading-weight) 17px / 22px var(--ui-font);
+  color: var(--ui-ink);
+}
+
+.cover {
+  justify-self: start;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--ui-chip-bg);
+  color: var(--ui-chip-ink);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.price {
+  font: 800 26px / 30px var(--ui-font);
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-ink);
+}
+
+.per {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ui-ink-muted);
+}
+
+.excess,
+.rating {
+  font-size: 13.5px;
+  line-height: 19px;
+  color: var(--ui-ink-muted);
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.star {
+  color: var(--ui-ink);
+}
+
+.ticks {
+  display: grid;
+  gap: 4px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+  line-height: 19px;
+  color: var(--ui-ink);
+}
+
+.ticks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.ticks svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--ui-success);
+}
+
+.cta {
+  justify-self: start;
+  margin-top: auto;
+  padding: 7px 16px;
+  border: 2px solid var(--ui-secondary-border);
+  border-radius: var(--ui-radius-control);
+  color: var(--ui-secondary-ink);
+  font: 700 14px / 18px var(--ui-font);
+  cursor: default;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.note {
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--ui-ink-muted);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.wrap{gap:9px;animation-duration:180ms}.caption{font-size:10px;line-height:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{padding:14px 15px;gap:9px;border-radius:15px;box-shadow:none}.productHead{display:flex;align-items:center;gap:10px;min-width:0}.monogram{width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--ui-success-bg);color:var(--ui-success);border:1px solid var(--ui-border);border-radius:10px;font-size:18px;font-weight:500}.productIdentity{min-width:0}.provider{font-size:12px;line-height:18px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ui-ink)}.name{font-size:10px;line-height:16px;font-weight:400;color:var(--ui-ink-muted);margin-top:2px}.priceRow{margin:0 0 0 auto;display:grid;gap:2px;flex:none;text-align:right}.price{font-size:23px;line-height:28px;font-weight:500;letter-spacing:-.8px}.per{font-size:9px;line-height:14px}.cover{background:none;padding:0;font-size:10px;color:var(--ui-ink-muted);font-weight:400}.ticks{display:flex;flex-wrap:wrap;gap:5px 11px;margin:0;font-size:10px;line-height:17px}.ticks li{gap:4px;align-items:center}.ticks svg{margin:0}.policyDetails{font-size:10px;line-height:18px;color:var(--ui-ink-muted);border-top:1px solid var(--ui-rule);padding-top:7px}.policyDetails summary{cursor:pointer;list-style:none;color:var(--ui-link);min-height:22px}.policyDetails summary::after{content:' +';margin-left:4px}.policyDetails[open] summary::after{content:' −'}.policyDetails p{margin-top:6px}.rating{font-size:10px;line-height:18px}.note{font-size:10px;line-height:16px}.footer:empty{display:none}
+@media(max-width:699px){.grid{grid-template-columns:minmax(0,1fr)}.card{padding:12px}.policyDetails summary{min-height:32px}.price{font-size:23px}}

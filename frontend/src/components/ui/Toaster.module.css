@@ -1,0 +1,70 @@
+.stack {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  display: grid;
+  gap: 10px;
+  width: min(380px, calc(100vw - 40px));
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--ui-border);
+  border-left-width: 4px;
+  background: var(--ui-surface);
+  color: var(--ui-ink);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  animation: rise var(--motion-base) var(--ease-out);
+}
+
+.info {
+  border-left-color: var(--ui-link);
+}
+
+.success {
+  border-left-color: var(--ui-success);
+}
+
+.error {
+  border-left-color: var(--ui-danger);
+}
+
+.message {
+  flex: 1;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.dismiss {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ui-ink-muted);
+  cursor: pointer;
+}
+
+.dismiss:hover {
+  background: var(--ui-surface-2);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}

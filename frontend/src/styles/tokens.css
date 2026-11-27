@@ -1,0 +1,318 @@
+/*
+ * Design tokens, in three layers.
+ *
+ * 1. Primitives: raw palette values, one name per colour. Sources are noted per group.
+ * 2. Semantic: --ui-* names that components use. The shopper site skins (uk, au) set them on
+ *    <html data-site>. The Databricks panels re-point the same names inside .dbx-light and .dbx-dark.
+ * 3. Components read only the semantic layer, so no component needs to know which skin is active.
+ *
+ * Components must never use a raw hex. Add a primitive here first.
+ */
+
+:root {
+  /* ---- Primitives: Neutral warm palette ---- */
+  --au-navy: #001464;
+  --au-navy-deep: #001443;
+  --au-blue: #0f58ab;
+  --au-blue-300: #b4d4f8;
+  --au-blue-200: #e9f2fb;
+  --au-blue-100: #f4f8fd;
+  --au-cream: #fcfcfb;
+  --au-sand: #f3f1ec;
+  --au-yellow: #f5d155;
+  --au-yellow-hover: #f0e599;
+  --au-line: #ecebeb;
+  --au-ink-muted: #404756;
+  --au-success: #0a800c;
+  --au-error: #751a1f;
+
+  /* ---- Primitives: Neutral cool palette ---- */
+  --uk-ink: #171b27;
+  --uk-blue: #2843d0;
+  --uk-blue-hover: #2c4be7;
+  --uk-blue-pressed: #4e68eb;
+  --uk-blue-tint: #f7f8fe;
+  --uk-blue-selected: #d5dbfa;
+  --uk-grey-99: #f3f4f4;
+  --uk-utility: #e8ebf3;
+  --uk-rule: #d1d1d4;
+  --uk-toggle: #858997;
+  --uk-muted: #5a5d6e;
+  --uk-subtle: #707382;
+  --uk-green: #06664c;
+  --uk-green-tint: #e1f2ed;
+  --uk-red: #8f0e2e;
+  --uk-red-tint: #f9e3e8;
+
+  /* ---- Primitives: Databricks platform palette. Used for the platform panels only. ---- */
+  --dbx-navy: #0b2026;
+  --dbx-navy-2: #143d4a;
+  --dbx-navy-3: #1b5162;
+  --dbx-oat: #f9f7f4;
+  --dbx-oat-2: #eeede9;
+  --dbx-white: #ffffff;
+  --dbx-lava: #ff3621;
+  --dbx-green: #00a972;
+  --dbx-info: #4462c9;
+  --dbx-grey-700: #4a5568;
+  --dbx-grey-500: #a0aec0;
+  --dbx-grey-300: #cbd5e0;
+  --dbx-rule: #c4ccd6;
+  --dbx-rule-dark: #2c4b56;
+  --dbx-rose: #98102a;
+  --dbx-rose-tint: #fbe9e6;
+  --dbx-green-tint: #e1f4ec;
+
+  /* ---- Neutrals for presenter tooling (the guide strip) and shared white. Neutral on either skin. ---- */
+  --white: #ffffff;
+  --tool-bg: #f5f6f8;
+  --tool-ink: #1d2330;
+  --tool-muted: #3e4757;
+  --tool-line: #aab3c0;
+  --tool-hover: #eef0f4;
+  --tool-done: #5a6474;
+  --flash: #fff1a8;
+
+  /* ---- Shared scrims and focus helpers ---- */
+  --scrim: rgba(0, 20, 60, 0.42);
+  --dbx-scrim: rgba(11, 32, 26, 0.5);
+
+  /* ---- Type ---- */
+  --font-au: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-uk-body: "Hind", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-uk-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-dbx: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-dbx-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* ---- Motion. Short and purposeful. Reduced motion is handled in global.css. ---- */
+  --motion-fast: 160ms;
+  --motion-base: 220ms;
+  --motion-slow: 320ms;
+  --ease-out: cubic-bezier(0, 0, 0.24, 1);
+  --ease-in-out: cubic-bezier(0.64, 0, 0.24, 1);
+
+  /* ---- Layout ---- */
+  --demo-bar-height: 48px;
+  --rail-width: 380px;
+  --gap: 24px;
+
+  color-scheme: light;
+}
+
+/* ================================================================
+ * Shopper skins. Set by main.tsx and App.tsx on <html data-site>.
+ * ================================================================ */
+
+:root[data-site="uk"] {
+  --ui-font: var(--font-uk-body);
+  --ui-display: var(--font-uk-display);
+  --ui-bg: #ffffff;
+  --ui-surface: #ffffff;
+  --ui-surface-2: var(--uk-grey-99);
+  --ui-surface-3: var(--uk-utility);
+  --ui-ink: var(--uk-ink);
+  --ui-ink-muted: var(--uk-muted);
+  --ui-ink-subtle: var(--uk-subtle);
+  --ui-link: var(--uk-blue);
+  --ui-primary: var(--uk-blue);
+  --ui-primary-hover: var(--uk-blue-hover);
+  --ui-primary-border: var(--uk-blue);
+  --ui-primary-ink: #ffffff;
+  --ui-secondary-bg: #ffffff;
+  --ui-secondary-ink: var(--uk-blue);
+  --ui-secondary-border: var(--uk-blue);
+  --ui-rule: var(--uk-rule);
+  --ui-border: var(--uk-rule);
+  --ui-input-border: var(--uk-toggle);
+  --ui-focus: var(--uk-blue);
+  --ui-radius-card: 16px;
+  --ui-radius-tile: 16px;
+  --ui-radius-control: 999px;
+  --ui-radius-bubble: 16px;
+  --ui-shadow: 0 2px 12px rgba(23, 27, 39, 0.08);
+  --ui-selected: var(--uk-blue-selected);
+  --ui-success: var(--uk-green);
+  --ui-success-bg: var(--uk-green-tint);
+  --ui-danger: var(--uk-red);
+  --ui-danger-bg: var(--uk-red-tint);
+  --ui-user-bubble: var(--uk-utility);
+  --ui-user-ink: var(--uk-ink);
+  --ui-tile-bg: var(--uk-blue);
+  --ui-tile-ink: #ffffff;
+  --ui-heading-weight: 800;
+  --ui-heading-transform: uppercase;
+  /* A little wider than the site's 1168px, so each "Behind the scenes" step fits on one line beside the rail. */
+  --ui-container: 1296px;
+  --ui-header-bg: #ffffff;
+  --ui-header-ink: var(--uk-ink);
+  --ui-hero-bg: #ffffff;
+  --ui-hero-ink: var(--uk-ink);
+  --ui-footer-bg: var(--uk-grey-99);
+  --ui-footer-ink: var(--uk-ink);
+  --ui-page-bg: #ffffff;
+  --ui-body-size: 17px;
+  --ui-body-line: 26px;
+  --ui-button-size: 15px;
+  --ui-button-weight: 700;
+  --ui-button-padding: 10px 24px;
+  --ui-chip-bg: var(--uk-blue-tint);
+  --ui-chip-ink: var(--uk-ink);
+  --ui-quiet-ink: var(--uk-subtle);
+  --ui-accent: var(--uk-blue);
+  background: var(--ui-page-bg);
+}
+
+:root[data-site="au"] {
+  --ui-font: var(--font-au);
+  --ui-display: var(--font-au);
+  --ui-bg: var(--au-cream);
+  --ui-surface: #ffffff;
+  --ui-surface-2: var(--au-blue-200);
+  --ui-surface-3: var(--au-blue-100);
+  --ui-ink: var(--au-navy);
+  --ui-ink-muted: var(--au-ink-muted);
+  --ui-ink-subtle: var(--au-ink-muted);
+  --ui-link: var(--au-blue);
+  --ui-primary: var(--au-yellow);
+  --ui-primary-hover: var(--au-yellow-hover);
+  --ui-primary-border: var(--au-navy);
+  --ui-primary-ink: var(--au-navy);
+  --ui-secondary-bg: #ffffff;
+  --ui-secondary-ink: var(--au-navy);
+  --ui-secondary-border: var(--au-line);
+  --ui-rule: var(--au-line);
+  --ui-border: var(--au-blue-300);
+  --ui-input-border: var(--au-ink-muted);
+  --ui-focus: var(--au-navy);
+  --ui-radius-card: 32px;
+  --ui-radius-tile: 16px;
+  --ui-radius-control: 40px;
+  --ui-radius-bubble: 24px;
+  --ui-shadow: 0 0 12px rgba(0, 0, 0, 0.12);
+  --ui-selected: var(--au-blue-300);
+  --ui-success: var(--au-success);
+  --ui-success-bg: #e6f4e7;
+  --ui-danger: var(--au-error);
+  --ui-danger-bg: #fbeceb;
+  --ui-user-bubble: var(--au-blue-200);
+  --ui-user-ink: var(--au-navy);
+  --ui-tile-bg: #ffffff;
+  --ui-tile-ink: var(--au-navy);
+  --ui-heading-weight: 700;
+  --ui-heading-transform: none;
+  --ui-container: 1304px;
+  --ui-header-bg: var(--au-navy);
+  --ui-header-ink: #ffffff;
+  --ui-hero-bg: linear-gradient(180deg, var(--au-navy) 0%, var(--au-blue) 100%);
+  --ui-hero-ink: #ffffff;
+  --ui-footer-bg: var(--au-navy);
+  --ui-footer-ink: #ffffff;
+  --ui-page-bg: var(--au-cream);
+  --ui-body-size: 16px;
+  --ui-body-line: 24px;
+  --ui-button-size: 16px;
+  --ui-button-weight: 700;
+  --ui-button-padding: 10px 24px;
+  --ui-chip-bg: var(--au-blue-200);
+  --ui-chip-ink: var(--au-navy);
+  --ui-quiet-ink: var(--au-ink-muted);
+  --ui-accent: var(--au-blue);
+  background: var(--ui-page-bg);
+}
+
+/* ================================================================
+ * Databricks panels. Same semantic names, re-pointed. Used by the demo bar,
+ * the Behind the scenes activity and rail, the How it works page, and sheets that belong to them.
+ * ================================================================ */
+
+.dbx-light {
+  --ui-font: var(--font-dbx);
+  --ui-display: var(--font-dbx);
+  --ui-bg: var(--dbx-oat);
+  --ui-surface: var(--dbx-white);
+  --ui-surface-2: var(--dbx-oat-2);
+  --ui-surface-3: var(--dbx-oat);
+  --ui-ink: var(--dbx-navy);
+  --ui-ink-muted: var(--dbx-grey-700);
+  --ui-ink-subtle: var(--dbx-grey-700);
+  --ui-link: var(--dbx-navy);
+  --ui-primary: var(--dbx-navy);
+  --ui-primary-hover: var(--dbx-navy-2);
+  --ui-primary-border: var(--dbx-navy);
+  --ui-primary-ink: var(--dbx-white);
+  --ui-secondary-bg: var(--dbx-white);
+  --ui-secondary-ink: var(--dbx-navy);
+  --ui-secondary-border: var(--dbx-grey-700);
+  --ui-rule: var(--dbx-rule);
+  --ui-border: var(--dbx-rule);
+  --ui-input-border: var(--dbx-grey-700);
+  --ui-focus: var(--dbx-navy);
+  --ui-radius-card: 12px;
+  --ui-radius-tile: 8px;
+  --ui-radius-control: 8px;
+  --ui-radius-bubble: 8px;
+  --ui-shadow: 0 1px 2px rgba(11, 32, 38, 0.06);
+  --ui-selected: var(--dbx-oat-2);
+  --ui-success: var(--dbx-green);
+  --ui-success-bg: var(--dbx-green-tint);
+  --ui-danger: var(--dbx-rose);
+  --ui-danger-bg: var(--dbx-rose-tint);
+  --ui-user-bubble: var(--dbx-oat-2);
+  --ui-user-ink: var(--dbx-navy);
+  --ui-tile-bg: var(--dbx-navy);
+  --ui-tile-ink: var(--dbx-white);
+  --ui-heading-weight: 700;
+  --ui-heading-transform: none;
+  --ui-chip-bg: var(--dbx-oat-2);
+  --ui-chip-ink: var(--dbx-navy);
+  --ui-quiet-ink: var(--dbx-grey-700);
+  --ui-accent: var(--dbx-lava);
+  --ui-button-size: 14px;
+  --ui-button-weight: 500;
+  --ui-button-padding: 7px 14px;
+  color: var(--ui-ink);
+  font-family: var(--font-dbx);
+}
+
+.dbx-dark {
+  --ui-font: var(--font-dbx);
+  --ui-display: var(--font-dbx);
+  --ui-bg: var(--dbx-navy);
+  --ui-surface: var(--dbx-navy-2);
+  --ui-surface-2: var(--dbx-navy-3);
+  --ui-surface-3: #112c35;
+  --ui-ink: var(--dbx-white);
+  --ui-ink-muted: var(--dbx-grey-500);
+  --ui-ink-subtle: var(--dbx-grey-500);
+  --ui-link: var(--dbx-grey-300);
+  --ui-primary: var(--dbx-white);
+  --ui-primary-hover: var(--dbx-grey-300);
+  --ui-primary-border: var(--dbx-white);
+  --ui-primary-ink: var(--dbx-navy);
+  --ui-secondary-bg: transparent;
+  --ui-secondary-ink: var(--dbx-white);
+  --ui-secondary-border: var(--dbx-grey-500);
+  --ui-rule: var(--dbx-rule-dark);
+  --ui-border: var(--dbx-rule-dark);
+  --ui-input-border: var(--dbx-grey-500);
+  --ui-focus: var(--dbx-white);
+  --ui-radius-card: 12px;
+  --ui-radius-tile: 8px;
+  --ui-radius-control: 8px;
+  --ui-radius-bubble: 8px;
+  --ui-shadow: none;
+  --ui-selected: var(--dbx-navy-3);
+  --ui-success: var(--dbx-green);
+  --ui-success-bg: rgba(0, 169, 114, 0.16);
+  --ui-danger: #ffc2c2;
+  --ui-danger-bg: rgba(255, 54, 33, 0.18);
+  --ui-chip-bg: var(--dbx-navy-3);
+  --ui-chip-ink: var(--dbx-white);
+  --ui-quiet-ink: var(--dbx-grey-500);
+  --ui-accent: var(--dbx-lava);
+  --ui-button-size: 14px;
+  --ui-button-weight: 500;
+  --ui-button-padding: 7px 14px;
+  color: var(--ui-ink);
+  font-family: var(--font-dbx);
+}

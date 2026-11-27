@@ -1,0 +1,7 @@
+databricks-sdk==0.169.0
+databricks-agentbricks==0.10.0
+mlflow-skinny==3.18.0
+databricks-agents==1.13.0
+fastapi==0.162.5
+uvicorn==0.54.0
+psycopg[binary]==3.3.9
